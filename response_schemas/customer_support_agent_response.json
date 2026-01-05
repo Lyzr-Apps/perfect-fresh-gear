@@ -1,0 +1,36 @@
+{
+  "agent_name": "Customer Support Agent",
+  "agent_id": "695bad506363be71980ee5ed",
+  "agent_purpose": "assistant",
+  "description": "Customer support chat response with context awareness, knowledge base integration, and escalation handling",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "message": "string - the support response text",
+      "sources": "array - references to knowledge base sources used",
+      "context_maintained": "boolean - indicates if conversation history was considered",
+      "escalation_needed": "boolean - true if issue requires human intervention"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO 8601)",
+      "message_id": "string - unique identifier for each message",
+      "sender": "string - 'agent' for support responses"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "message": "Thank you for your question! Based on our knowledge base, I can help you with that. Here's the information you need...",
+      "sources": ["Help Center: Getting Started", "FAQ: Account Setup"],
+      "context_maintained": true,
+      "escalation_needed": false
+    },
+    "metadata": {
+      "agent_name": "Customer Support Agent",
+      "timestamp": "2026-01-05T10:30:00Z",
+      "message_id": "msg_695bad506363be71980ee5ed_001",
+      "sender": "agent"
+    }
+  }
+}
